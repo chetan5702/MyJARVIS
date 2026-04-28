@@ -1,0 +1,7 @@
+SpeechRecognition==3.10.4
+pyaudio==0.2.14
+pyttsx3==2.90
+pyautogui==0.9.54
+psutil==5.9.8
+pyperclip==1.8.2
+Pillow==10.3.0
