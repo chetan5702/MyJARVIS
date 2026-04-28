@@ -2,6 +2,8 @@
 
 Control your **entire Windows laptop** using just your voice.
 
+> Note: This project is designed for **Windows 10/11** and uses Windows system commands.
+
 ---
 
 ## ⚡ Quick Start
@@ -18,6 +20,8 @@ Control your **entire Windows laptop** using just your voice.
 
 **Step 4** — Start talking!
 → Say **"Jarvis"** + your command
+
+> Tip: Use a microphone and stay close to the mic for best accuracy.
 
 ---
 

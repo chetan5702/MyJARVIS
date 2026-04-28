@@ -206,9 +206,24 @@ class CommandHandler:
             subprocess.Popen(args, shell=False)
         except FileNotFoundError:
             subprocess.Popen(list(args), shell=True)
+        except Exception as exc:
+            print(f"  ⚠️  subprocess error: {exc}")
 
     def hotkey(self, *keys):
-        pyautogui.hotkey(*keys)
+        try:
+            pyautogui.hotkey(*keys)
+        except Exception as exc:
+            print(f"  ⚠️  hotkey error: {exc}")
+            self.speak("I couldn't perform the keyboard action.")
+
+    def _execute_handler(self, handler, command: str):
+        try:
+            handler(command)
+        except Exception as exc:
+            print(f"  ⚠️  Handler error for '{command}': {exc}")
+            self.speak(
+                "Sorry, I ran into an issue while executing that command."
+            )
 
     # ─────────────────────────────────────────────────────────
     #  COMMAND DISPATCHER
@@ -246,7 +261,7 @@ class CommandHandler:
     def _try_match(self, command: str, speak_not_found: bool = False) -> bool:
         for keyword, handler in self.command_map:
             if keyword in command:
-                handler(command)
+                self._execute_handler(handler, command)
                 return True
         if speak_not_found:
             self.speak(
@@ -514,8 +529,19 @@ class CommandHandler:
 
     def open_generic_app(self, app_name: str):
         """Try to open any app by name."""
+        if not app_name:
+            self.speak("Please tell me which app to open.")
+            return
+
         try:
             subprocess.Popen([f"{app_name}.exe"])
+            self.speak(f"Opening {app_name}.")
+            return
+        except Exception:
+            pass
+
+        try:
+            subprocess.Popen([app_name])
             self.speak(f"Opening {app_name}.")
         except Exception:
             self.speak(f"I couldn't find {app_name} on your computer.")

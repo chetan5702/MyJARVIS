@@ -64,8 +64,11 @@ class VoiceAssistant:
     def speak(self, text: str):
         """Say something out loud and print it."""
         print(f"  🤖 : {text}")
-        self.engine.say(text)
-        self.engine.runAndWait()
+        try:
+            self.engine.say(text)
+            self.engine.runAndWait()
+        except Exception as exc:
+            print(f"  ⚠️  Speech engine error: {exc}")
 
     # ──────────────────────────────────────────
     #  LISTEN
@@ -94,6 +97,13 @@ class VoiceAssistant:
         except sr.RequestError as e:
             print(f"  ⚠️  Speech service error: {e}")
             self.speak("Speech service error. Check your internet connection.")
+            return ""
+        except OSError as exc:
+            print(f"  ⚠️  Microphone error: {exc}")
+            self.speak("Microphone error detected. Please check your microphone and try again.")
+            return ""
+        except Exception as exc:
+            print(f"  ⚠️  Listening error: {exc}")
             return ""
 
     # ──────────────────────────────────────────
